@@ -83,6 +83,7 @@ pub fn verify_all_keys() -> Result<usize, String> {
         ("shell_monitors.rs", include_str!("shell_monitors.rs")),
         ("host_lifecycle.rs", include_str!("host_lifecycle.rs")),
         ("process_icons.rs", include_str!("process_icons.rs")),
+        ("tiled_charts.rs", include_str!("tiled_charts.rs")),
     ];
 
     let mut keys = Vec::new();

@@ -14,12 +14,23 @@ use argus_view_logic::treemap::{self, Item as TreemapItem};
 use argus_view_logic::units::{ByteUnit, ByteUnitExt};
 use argus_view_logic::views::TreemapMode;
 use windows_canvas::*;
-use windows_reactor::View;
-use windows_text::{FontWeight, TextAlignment, TextFormat, WordWrapping};
+use windows_reactor::{
+    Border, Ellipse as XamlEllipse, Grid, GridLength, HorizontalAlignment, Orientation, StackPanel,
+    TextBlock, TextTrimming, Thickness, VerticalAlignment, View,
+};
+use windows_text::{TextFormat, WordWrapping};
 
 use crate::i18n;
-use crate::perf_charts::{DEFAULT_SPAN_MS, GlideClock, colorf_alpha, draw_timed_series};
-use crate::theme::{Palette, argb_to_colorf};
+use crate::perf_charts::{DEFAULT_SPAN_MS, GlideClock};
+use crate::theme::{Palette, argb, argb_to_colorf};
+use crate::tiled_charts;
+
+fn colorf_alpha(argb: u32, alpha: f32) -> ColorF {
+    let r = ((argb >> 16) & 0xFF) as f32 / 255.0;
+    let g = ((argb >> 8) & 0xFF) as f32 / 255.0;
+    let b = (argb & 0xFF) as f32 / 255.0;
+    ColorF::new(r, g, b, alpha)
+}
 
 #[derive(Clone)]
 struct VitalCard {
@@ -34,7 +45,7 @@ struct VitalCard {
 }
 
 pub fn vitals_strip(
-    invalidator: &Invalidator,
+    _invalidator: &Invalidator,
     clock: Rc<RefCell<GlideClock>>,
     snapshot: &Snapshot,
     timeline: &Timeline,
@@ -159,140 +170,117 @@ pub fn vitals_strip(
             accent: pal.gpu,
         });
     }
-    let cards = Rc::new(cards_vec);
-
-    let title_fmt = Rc::new(
-        TextFormat::new("Segoe UI Variable Text", 11.5)
-            .with_weight(FontWeight::SEMI_BOLD)
-            .with_word_wrapping(WordWrapping::NoWrap),
-    );
-    let val_fmt = Rc::new(
-        TextFormat::new("Cascadia Mono", 19.0)
-            .with_weight(FontWeight::SEMI_BOLD)
-            .with_word_wrapping(WordWrapping::NoWrap),
-    );
-    let sub_fmt = Rc::new(
-        TextFormat::new("Cascadia Mono", 10.5).with_word_wrapping(WordWrapping::NoWrap),
-    );
-    let ceil_fmt = Rc::new(
-        TextFormat::new("Cascadia Mono", 10.0)
-            .with_alignment(TextAlignment::Trailing)
-            .with_word_wrapping(WordWrapping::NoWrap),
-    );
-
-    canvas_invalidated(invalidator, move |ctx: &DrawContext<'_>| {
-        ctx.clear(argb_to_colorf(pal.window_bg));
-        let w = ctx.width;
-        let h = ctx.height;
-        if w < 80.0 || h < 40.0 {
-            return Ok(());
-        }
-        let n = cards.len() as f32;
-        let gap = 8.0_f32;
-        let card_w = ((w - gap * (n - 1.0)) / n).max(60.0);
-
-        let bg_brush = ctx.create_solid_brush(argb_to_colorf(pal.layer_strong))?;
-        let border_brush = ctx.create_solid_brush(argb_to_colorf(pal.stroke))?;
-        let ink_brush = ctx.create_solid_brush(argb_to_colorf(pal.ink))?;
-        let ink2_brush = ctx.create_solid_brush(argb_to_colorf(pal.ink2))?;
-        let ink3_brush = ctx.create_solid_brush(argb_to_colorf(pal.ink3))?;
-        let win_end = clock.borrow().display_now_ms();
-
-        for (i, card) in cards.iter().enumerate() {
-            let x = i as f32 * (card_w + gap);
-            let card_rect = Rect::from_xywh(x, 0.0, card_w, h);
-            let rr = RoundedRect::new(card_rect, 7.0, 7.0);
-            ctx.fill_rounded_rect(&rr, &bg_brush);
-
-            // Full-width smooth Bezier sparkline filling the card background
-            let plot_rect = Rect::from_xywh(
-                x + 2.0,
-                18.0,
-                (card_w - 4.0).max(12.0),
-                (h - 20.0).max(16.0),
-            );
-            draw_timed_series(
-                ctx,
-                plot_rect,
+    let seq = clock.borrow().seq;
+    let card_count = cards_vec.len().max(1);
+    let cols = vec![GridLength::STAR; card_count];
+    let card_views: Vec<View> = cards_vec
+        .into_iter()
+        .enumerate()
+        .map(|(idx, card)| {
+            let key = format!("vital-curve-{idx}");
+            let curve_bg = tiled_charts::gliding_tiled_curve(
+                &key,
                 &card.points,
                 None,
-                win_end,
+                clock.clone(),
                 DEFAULT_SPAN_MS,
                 card.max_val,
                 card.accent,
                 card.accent,
                 false,
-                pal.stroke,
-                false,
+                240.0,
+                72.0,
                 1.5,
-            )?;
-
-            // Horizontal left-side curve_fade scrim so KPI text remains super crisp over the curve
-            let fade_w = (card_w * 0.62).max(80.0);
-            let fade_stops = [
-                GradientStop::new(0.0, colorf_alpha(pal.window_bg, 0.88)),
-                GradientStop::new(0.65, colorf_alpha(pal.window_bg, 0.62)),
-                GradientStop::new(1.0, colorf_alpha(pal.window_bg, 0.0)),
-            ];
-            let fade_grad = ctx.create_linear_gradient(
-                Vector2::new(x + 1.0, 0.0),
-                Vector2::new(x + fade_w, 0.0),
-                &fade_stops,
-            )?;
-            ctx.fill_rect(
-                &Rect::from_xywh(x + 1.0, 1.0, fade_w.min(card_w - 2.0), (h - 2.0).max(4.0)),
-                &fade_grad,
+                true,
+                seq,
             );
+            let top_row = Grid::new()
+                .columns([GridLength::Auto, GridLength::STAR, GridLength::Auto])
+                .column_spacing(6.0)
+                .children((
+                    XamlEllipse::new()
+                        .grid_column(0)
+                        .width(7.0)
+                        .height(7.0)
+                        .fill(argb(card.accent))
+                        .vertical_alignment(VerticalAlignment::Center),
+                    TextBlock::new()
+                        .grid_column(1)
+                        .text(card.title)
+                        .font_family("Segoe UI Variable Text")
+                        .font_size(11.5)
+                        .text_trimming(TextTrimming::CharacterEllipsis)
+                        .foreground(argb(pal.ink2))
+                        .vertical_alignment(VerticalAlignment::Center),
+                    TextBlock::new()
+                        .grid_column(2)
+                        .text(card.ceiling)
+                        .font_family("Cascadia Mono")
+                        .font_size(10.0)
+                        .horizontal_alignment(HorizontalAlignment::Right)
+                        .foreground(argb(pal.ink3))
+                        .vertical_alignment(VerticalAlignment::Center),
+                ));
 
-            // Card border
-            ctx.draw_rounded_rect(&rr, &border_brush, 1.0);
+            let mut overlay_rows: Vec<View> = vec![
+                top_row.into(),
+                TextBlock::new()
+                    .text(card.headline)
+                    .font_family("Cascadia Mono")
+                    .font_size(19.0)
+                    .text_trimming(TextTrimming::CharacterEllipsis)
+                    .foreground(argb(pal.ink))
+                    .into(),
+                TextBlock::new()
+                    .text(card.detail_line1)
+                    .font_family("Cascadia Mono")
+                    .font_size(10.5)
+                    .text_trimming(TextTrimming::CharacterEllipsis)
+                    .foreground(argb(pal.ink2))
+                    .into(),
+            ];
+            if !card.detail_line2.is_empty() {
+                overlay_rows.push(
+                    TextBlock::new()
+                        .text(card.detail_line2)
+                        .font_family("Cascadia Mono")
+                        .font_size(10.5)
+                        .text_trimming(TextTrimming::CharacterEllipsis)
+                        .foreground(argb(pal.ink3))
+                        .into(),
+                );
+            }
 
-            let accent_brush = ctx.create_solid_brush(argb_to_colorf(card.accent))?;
-            // Colored resource dot + title
-            let dot = Ellipse::new(Vector2::new(x + 14.0, 14.0), 3.5, 3.5);
-            ctx.fill_ellipse(&dot, &accent_brush);
+            Border::new()
+                .grid_column(idx as i32)
+                .height(92.0)
+                .background(argb(pal.layer_strong))
+                .border_brush(argb(pal.stroke))
+                .border_thickness(1.0)
+                .corner_radius(7.0)
+                .content(
+                    Grid::new().children((
+                        Border::new()
+                            .margin(Thickness::new(1.0, 18.0, 1.0, 1.0))
+                            .vertical_alignment(VerticalAlignment::Bottom)
+                            .content(curve_bg),
+                        StackPanel::new()
+                            .orientation(Orientation::Vertical)
+                            .spacing(1.5)
+                            .margin(Thickness::new(10.0, 6.0, 10.0, 6.0))
+                            .children(overlay_rows),
+                    )),
+                )
+                .into()
+        })
+        .collect();
 
-            let text_clip = Rect::from_xywh(x + 10.0, 4.0, (card_w - 20.0).max(20.0), (h - 8.0).max(12.0));
-            ctx.with_clip(&text_clip, || {
-                ctx.draw_text(
-                    &card.title,
-                    &title_fmt,
-                    &Rect::from_xywh(x + 22.0, 6.0, (card_w * 0.55).max(40.0), 16.0),
-                    &ink2_brush,
-                );
-                // Top-right ceiling (`100%`)
-                ctx.draw_text(
-                    &card.ceiling,
-                    &ceil_fmt,
-                    &Rect::from_xywh(x + card_w * 0.45, 6.0, (card_w * 0.55 - 10.0).max(20.0), 15.0),
-                    &ink3_brush,
-                );
-                // Bold KPI figure
-                ctx.draw_text(
-                    &card.headline,
-                    &val_fmt,
-                    &Rect::from_xywh(x + 10.0, 24.0, (card_w - 20.0).max(20.0), 24.0),
-                    &ink_brush,
-                );
-                // 2-line secondary stats
-                ctx.draw_text(
-                    &card.detail_line1,
-                    &sub_fmt,
-                    &Rect::from_xywh(x + 10.0, 52.0, (card_w - 20.0).max(20.0), 15.0),
-                    &ink2_brush,
-                );
-                if !card.detail_line2.is_empty() {
-                    ctx.draw_text(
-                        &card.detail_line2,
-                        &sub_fmt,
-                        &Rect::from_xywh(x + 10.0, 67.0, (card_w - 20.0).max(20.0), 15.0),
-                        &ink3_brush,
-                    );
-                }
-            });
-        }
-        Ok(())
-    })
+    Grid::new()
+        .height(92.0)
+        .columns(cols)
+        .column_spacing(8.0)
+        .children(card_views)
+        .into()
 }
 
 #[derive(Clone)]

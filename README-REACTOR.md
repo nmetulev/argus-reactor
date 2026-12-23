@@ -1,14 +1,16 @@
+> **Fork & License Notice (AGPL-3.0 §5(a)):** This repository is an **unofficial modified fork** of [`Ray-lea/Argus`](https://github.com/Ray-lea/Argus) (modified December 2026), licensed under [**AGPL-3.0-or-later**](LICENSE). All credit for Argus's core architecture, telemetry collectors, view-logic, privileged service, and localizations belongs to the original Argus contributors. Only the UI frontend was replaced with `src-reactor/` while `crates/` and `locales/` remain 100% unmodified.
+
 # Argus Reactor (`src-reactor`)
 
 `src-reactor` is a native **WinUI 3 + Rust** frontend for [Argus](README.md) built on [`windows-reactor`](https://github.com/microsoft/windows-rs), [`windows-canvas`](https://github.com/microsoft/windows-rs), and [`windows-text`](https://github.com/microsoft/windows-rs), replacing only `src-gpui/` while preserving 100% of Argus's Rust telemetry, view-logic, privileged service, and localization layers.
 
 ## Architecture & Zero-Cheating Contract
 
-- **Unmodified Shared Core**: `crates/argus-core`, `crates/argus-app`, `crates/argus-view-logic`, `crates/argus-service`, `crates/argus-update-signature`, and all 14 `locales/` catalogs remain **100% untouched** (`git diff origin/main -- crates/ locales/` is strictly 0 bytes).
+- **Unmodified Shared Core**: `crates/argus-core`, `crates/argus-app`, `crates/argus-view-logic`, `crates/argus-service`, `crates/argus-update-signature`, and all 14 `locales/` catalogs remain **100% untouched** (`git diff f2afdbcb -- crates/ locales/` is strictly 0 bytes).
 - **Zero Mocked Collectors**: Every live metric, process row, service, startup item, network connection, persisted history series, and system action flows directly through `argus_app::sampler::Sampler`, `argus_core`, `argus_view_logic`, and `argus_service`.
-- **Native WinUI 3 + Direct2D/DirectWrite**:
+- **Native WinUI 3 + Zero-`SwapChainPanel` Tiled Charts**:
   - Full 9-tab navigation (`Processes`, `Performance`, `Services`, `Startup`, `Connections`, `History`, `Components`, `Settings`, `About`), 78 process columns with draggable resize grips, virtualized `ItemsRepeater` tables, 31 dialogs, native context menus, keyboard shortcuts, and Win32 system tray / quick-panel / desktop & taskbar monitors.
-  - Hardware-accelerated sliding-window Bezier charts rendered via consolidated `windows-canvas` surfaces (at most 1–2 `SwapChainPanel`s per tab: 1 shared Vitals strip on Processes, 1 shared device-rail sparkline canvas + 1 hero chart on Performance, 1 hero chart on History).
+  - Live sliding-window Bezier curves across **Processes Vitals**, **Performance** (hero chart, logical-core grid, and left device rail), and **History** use **zero-`SwapChainPanel` 1 Hz 1:1 HiDPI `≤512×512` tiled premultiplied BGRA bitmaps** (`src-reactor/src/tiled_charts.rs`) paired with synced DirectComposition `Translation.X` glide (`UIElement::SetTranslation` at ~24 Hz) — delivering crisp antialiased curves, dashed Kernel-time overlays, gradient fills, zero DComp atlas ratchet, and sub-1% GPU usage. `windows-canvas` (Direct2D/DirectWrite) is reserved for static/on-demand surfaces such as the Process Treemap and About dot-matrix emblem.
   - Full parity inventory tracked in [`PARITY-CHECKLIST.md`](PARITY-CHECKLIST.md) and [`parity-manifest.json`](parity-manifest.json) (89/89 items implemented).
 
 ## Building & Running `src-reactor`

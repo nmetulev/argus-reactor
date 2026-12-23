@@ -1,3 +1,5 @@
+> **Fork & License Notice (AGPL-3.0 §5(a)):** This repository is an **unofficial modified fork** of [`Ray-lea/Argus`](https://github.com/Ray-lea/Argus) (modified December 2026), licensed under [**AGPL-3.0-or-later**](LICENSE). All credit for Argus's core architecture, telemetry collectors, view-logic, privileged service, and localizations belongs to the original Argus contributors. In this fork, only the UI frontend is replaced with a native Rust + WinUI 3 frontend ([`src-reactor/`](README-REACTOR.md)) while `crates/` and `locales/` remain 100% unmodified.
+
 <div align="center">
 
 <img src="resources/logo.svg" width="112" height="112" alt="Argus 标志">

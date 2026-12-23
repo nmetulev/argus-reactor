@@ -1,0 +1,38 @@
+[
+    {
+        "tab":  "Processes",
+        "totalNodes":  584,
+        "rawKeyCount":  0,
+        "rawKeys":  [
+
+                    ],
+        "unnamedInteractiveCount":  0,
+        "unnamed":  [
+
+                    ]
+    },
+    {
+        "tab":  "Performance",
+        "totalNodes":  123,
+        "rawKeyCount":  0,
+        "rawKeys":  [
+
+                    ],
+        "unnamedInteractiveCount":  0,
+        "unnamed":  [
+
+                    ]
+    },
+    {
+        "tab":  "History",
+        "totalNodes":  240,
+        "rawKeyCount":  0,
+        "rawKeys":  [
+
+                    ],
+        "unnamedInteractiveCount":  0,
+        "unnamed":  [
+
+                    ]
+    }
+]

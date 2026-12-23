@@ -15,7 +15,7 @@ pub struct SamplerBridge {
     sampler: Sampler,
     latest: Arc<Mutex<Option<Arc<Snapshot>>>>,
     seq: Arc<AtomicU64>,
-    on_first: Arc<Mutex<Option<Box<dyn FnOnce() + Send>>>>,
+    on_next: Arc<Mutex<Option<Box<dyn FnOnce() + Send>>>>,
     history_dir: PathBuf,
     record_history: bool,
     history_started: AtomicBool,
@@ -29,18 +29,18 @@ impl SamplerBridge {
 
         let latest: Arc<Mutex<Option<Arc<Snapshot>>>> = Arc::new(Mutex::new(None));
         let seq = Arc::new(AtomicU64::new(0));
-        let on_first: Arc<Mutex<Option<Box<dyn FnOnce() + Send>>>> = Arc::new(Mutex::new(None));
+        let on_next: Arc<Mutex<Option<Box<dyn FnOnce() + Send>>>> = Arc::new(Mutex::new(None));
 
         let latest_tx = latest.clone();
         let seq_tx = seq.clone();
-        let on_first_tx = on_first.clone();
+        let on_next_tx = on_next.clone();
         let channel = Channel::new(move |snap: Snapshot| {
             let s = snap.seq;
             if let Ok(mut guard) = latest_tx.lock() {
                 *guard = Some(Arc::new(snap));
             }
             seq_tx.store(s, Ordering::Release);
-            if let Ok(mut cb) = on_first_tx.lock()
+            if let Ok(mut cb) = on_next_tx.lock()
                 && let Some(wake) = cb.take()
             {
                 wake();
@@ -64,7 +64,7 @@ impl SamplerBridge {
             sampler,
             latest,
             seq,
-            on_first,
+            on_next,
             history_dir,
             record_history,
             history_started: AtomicBool::new(false),
@@ -87,15 +87,15 @@ impl SamplerBridge {
         }
     }
 
-    /// Registers a one-shot callback invoked immediately when the first snapshot is available
-    /// (or synchronously on the calling thread if a snapshot has already arrived).
-    pub fn notify_on_first(&self, f: impl FnOnce() + Send + 'static) {
-        if self.latest_seq() != 0 {
+    /// Registers a one-shot wake callback invoked immediately when a snapshot newer than
+    /// `after_seq` arrives (zero 250 ms polling overhead and 0 ms wake latency for TTPL).
+    pub fn notify_next_snapshot(&self, after_seq: u64, f: impl FnOnce() + Send + 'static) {
+        if self.latest_seq() != after_seq {
             f();
             return;
         }
-        if let Ok(mut cb) = self.on_first.lock() {
-            if self.latest_seq() != 0 {
+        if let Ok(mut cb) = self.on_next.lock() {
+            if self.latest_seq() != after_seq {
                 drop(cb);
                 f();
             } else {

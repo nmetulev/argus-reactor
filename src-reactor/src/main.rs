@@ -22,6 +22,7 @@ mod sampler_bridge;
 mod settings_ui;
 mod shell_monitors;
 mod theme;
+mod tiled_charts;
 mod window_picker;
 
 use std::cell::RefCell;
@@ -63,56 +64,10 @@ const MONO: &str = "Cascadia Mono";
 const SANS: &str = "Segoe UI Variable Text";
 
 const INTERVALS_MS: [u64; 4] = [500, 1000, 2000, 5000];
-const GLIDE_INTERVAL_MS: u64 = 43;
 
 /// Pre-started `SamplerBridge` spawned at the very start of `main()` in parallel with WinUI
 /// `Application::Start` so the initial process snapshot arrives before or right as the window opens.
 static EARLY_BRIDGE: Mutex<Option<SamplerBridge>> = Mutex::new(None);
-
-#[derive(Clone)]
-struct GlideInput {
-    invalidator: Invalidator,
-    active: bool,
-}
-
-impl PartialEq for GlideInput {
-    fn eq(&self, other: &Self) -> bool {
-        self.active == other.active
-    }
-}
-
-/// Isolated ~28 Hz glide driver: invalidates ONLY `windows-canvas` surfaces at 36 ms when
-/// live charts are visible and unpaused, with zero main-app XAML tree reconciliation overhead.
-struct GlideDriver {
-    invalidator: Invalidator,
-    timer: Option<ComponentTimer>,
-}
-
-impl Component for GlideDriver {
-    type Input = GlideInput;
-    type Message = ();
-
-    fn create(input: &Self::Input, cx: &ComponentContext<Self>) -> Self {
-        Self {
-            invalidator: input.invalidator.clone(),
-            timer: Some(cx.set_timeout(Duration::from_millis(GLIDE_INTERVAL_MS), ())),
-        }
-    }
-
-    fn update(&mut self, (): (), cx: &ComponentContext<Self>) {
-        self.timer = None;
-        if cx.input().active {
-            self.invalidator.invalidate();
-            self.timer = Some(cx.set_timeout(Duration::from_millis(GLIDE_INTERVAL_MS), ()));
-        } else {
-            self.timer = Some(cx.set_timeout(Duration::from_millis(250), ()));
-        }
-    }
-
-    fn view(&self, _: &Self::Input, _: &mut ViewContext<Self>) -> View {
-        Border::new().height(0.0).into()
-    }
-}
 
 #[derive(Clone, Debug, PartialEq)]
 struct AppInput {
@@ -176,7 +131,13 @@ struct ArgusReactorApp {
 
 impl ArgusReactorApp {
     fn schedule_poll(&mut self, cx: &ComponentContext<Self>) {
-        self.poll_timer = Some(cx.set_timeout(Duration::from_millis(250), Message::PollSnapshot));
+        // Re-arm push wake for the next snapshot (0 ms wake latency, 0 redundant 250 ms polls)
+        // plus a 2 s watchdog for High Contrast theme changes.
+        let completion = cx.completion();
+        self.bridge.notify_next_snapshot(self.last_seq, move || {
+            let _ = completion.complete_with(|| Message::PollSnapshot);
+        });
+        self.poll_timer = Some(cx.set_timeout(Duration::from_millis(2000), Message::PollSnapshot));
     }
 
     fn rebuild_processes(&mut self) {
@@ -464,11 +425,6 @@ impl Component for ArgusReactorApp {
         // initializing, ingest it immediately so frame 0 renders populated process rows.
         if let Some(snap) = app.bridge.latest() {
             app.ingest_snapshot(snap, false);
-        } else {
-            let completion = cx.completion();
-            app.bridge.notify_on_first(move || {
-                let _ = completion.complete_with(|| Message::PollSnapshot);
-            });
         }
         app.schedule_poll(cx);
         app.ensure_page_data(input.initial_page, cx);
@@ -2623,18 +2579,6 @@ impl Component for ArgusReactorApp {
         } else {
             tab_bar.into()
         };
-        let glide_active = !self.paused
-            && self.settings.animations_enabled
-            && !self.hidden_test_mode
-            && matches!(
-                self.active_page,
-                Page::Performance | Page::History
-            )
-            || (!self.paused
-                && self.settings.animations_enabled
-                && !self.hidden_test_mode
-                && self.active_page == Page::Processes
-                && self.processes.show_vitals);
 
         let root_grid = Grid::new()
             .rows([
@@ -2650,13 +2594,6 @@ impl Component for ArgusReactorApp {
                 body_area,
                 toast_overlay,
                 status_bar,
-                component::<GlideDriver>(
-                    "glide-driver",
-                    GlideInput {
-                        invalidator: self.chart_invalidator.clone(),
-                        active: glide_active,
-                    },
-                ),
             ));
 
         let mut root = Border::new()
