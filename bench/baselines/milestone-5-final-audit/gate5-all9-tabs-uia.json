@@ -1,0 +1,110 @@
+[
+    {
+        "tab":  "Processes",
+        "totalNodes":  453,
+        "rawKeyCount":  0,
+        "rawKeys":  [
+
+                    ],
+        "unnamedInteractiveCount":  0,
+        "unnamed":  [
+
+                    ]
+    },
+    {
+        "tab":  "Performance",
+        "totalNodes":  107,
+        "rawKeyCount":  0,
+        "rawKeys":  [
+
+                    ],
+        "unnamedInteractiveCount":  0,
+        "unnamed":  [
+
+                    ]
+    },
+    {
+        "tab":  "Services",
+        "totalNodes":  302,
+        "rawKeyCount":  0,
+        "rawKeys":  [
+
+                    ],
+        "unnamedInteractiveCount":  0,
+        "unnamed":  [
+
+                    ]
+    },
+    {
+        "tab":  "Startup",
+        "totalNodes":  116,
+        "rawKeyCount":  0,
+        "rawKeys":  [
+
+                    ],
+        "unnamedInteractiveCount":  0,
+        "unnamed":  [
+
+                    ]
+    },
+    {
+        "tab":  "Connections",
+        "totalNodes":  401,
+        "rawKeyCount":  0,
+        "rawKeys":  [
+
+                    ],
+        "unnamedInteractiveCount":  0,
+        "unnamed":  [
+
+                    ]
+    },
+    {
+        "tab":  "History",
+        "totalNodes":  193,
+        "rawKeyCount":  0,
+        "rawKeys":  [
+
+                    ],
+        "unnamedInteractiveCount":  0,
+        "unnamed":  [
+
+                    ]
+    },
+    {
+        "tab":  "Components",
+        "totalNodes":  77,
+        "rawKeyCount":  0,
+        "rawKeys":  [
+
+                    ],
+        "unnamedInteractiveCount":  0,
+        "unnamed":  [
+
+                    ]
+    },
+    {
+        "tab":  "Settings",
+        "totalNodes":  105,
+        "rawKeyCount":  0,
+        "rawKeys":  [
+
+                    ],
+        "unnamedInteractiveCount":  0,
+        "unnamed":  [
+
+                    ]
+    },
+    {
+        "tab":  "About",
+        "totalNodes":  77,
+        "rawKeyCount":  0,
+        "rawKeys":  [
+
+                    ],
+        "unnamedInteractiveCount":  0,
+        "unnamed":  [
+
+                    ]
+    }
+]

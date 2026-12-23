@@ -1,0 +1,145 @@
+{
+    "found":  true,
+    "pid":  8348,
+    "windowName":  "Argus",
+    "className":  "WinUIDesktopWin32WindowClass",
+    "frameworkId":  "Win32",
+    "nativeWindowHandle":  196824,
+    "isKeyboardFocusable":  false,
+    "highContrastSystemActive":  false,
+    "boundingRect":  {
+                         "x":  234,
+                         "y":  234,
+                         "width":  1296,
+                         "height":  808
+                     },
+    "totalNodes":  533,
+    "namedNodes":  526,
+    "keyboardFocusableNodes":  14,
+    "maxDepthSeen":  6,
+    "truncated":  false,
+    "controlTypeCounts":  {
+                              "ControlType.Button":  6,
+                              "ControlType.Window":  1,
+                              "ControlType.TabItem":  9,
+                              "ControlType.Text":  504,
+                              "ControlType.Edit":  2,
+                              "ControlType.Tab":  1,
+                              "ControlType.Pane":  6,
+                              "ControlType.ComboBox":  1,
+                              "ControlType.TitleBar":  1,
+                              "ControlType.List":  1,
+                              "ControlType.ScrollBar":  1
+                          },
+    "supportedPatterns":  [
+                              "ExpandCollapsePatternIdentifiers.Pattern",
+                              "InvokePatternIdentifiers.Pattern",
+                              "ItemContainerPatternIdentifiers.Pattern",
+                              "RangeValuePatternIdentifiers.Pattern",
+                              "ScrollItemPatternIdentifiers.Pattern",
+                              "ScrollPatternIdentifiers.Pattern",
+                              "SelectionItemPatternIdentifiers.Pattern",
+                              "SelectionPatternIdentifiers.Pattern",
+                              "TextPatternIdentifiers.Pattern",
+                              "TransformPatternIdentifiers.Pattern",
+                              "ValuePatternIdentifiers.Pattern",
+                              "VirtualizedItemPatternIdentifiers.Pattern",
+                              "WindowPatternIdentifiers.Pattern"
+                          ],
+    "unnamedInteractiveCount":  0,
+    "unnamedInteractiveSamples":  [
+
+                                  ],
+    "sampleInteractiveControls":  [
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Minimize",
+                                          "automationId":  "Minimize"
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Maximize",
+                                          "automationId":  "Maximize"
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Close",
+                                          "automationId":  "Close"
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Edit",
+                                          "name":  "Search name, PID, path or service",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Edit",
+                                          "name":  "Search name, PID, path or service",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Always on top",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Theme",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "Processes",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "Performance",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "Services",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "Startup",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "Connections",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "History",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "Components",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "Settings",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "About",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.ComboBox",
+                                          "name":  "Refresh rate",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Pause updates",
+                                          "automationId":  ""
+                                      }
+                                  ]
+}

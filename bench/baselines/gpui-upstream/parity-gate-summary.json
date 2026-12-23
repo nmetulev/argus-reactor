@@ -1,0 +1,43 @@
+{
+  "mode": "baseline-gpui",
+  "commit": "f2afdbcb0b262d40128b010530a6764fed8759ea",
+  "timestamp": "2026-12-23T03:28:48.078Z",
+  "allPassed": true,
+  "results": [
+    {
+      "gate": 1,
+      "name": "Zero-Diff Engine",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 532
+    },
+    {
+      "gate": 2,
+      "name": "Zero-Stub Feature",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 218
+    },
+    {
+      "gate": 3,
+      "name": "Visual, HiDPI & Smoothness",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 27636
+    },
+    {
+      "gate": 4,
+      "name": "Reproducible Same-Repo Benchmark",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 39859
+    },
+    {
+      "gate": 5,
+      "name": "Accessibility & Input",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 4212
+    }
+  ]
+}

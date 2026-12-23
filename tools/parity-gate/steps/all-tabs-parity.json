@@ -1,0 +1,28 @@
+{
+  "about": "Adversarial parity gate capture across all 9 Argus tabs in Dark and Light themes plus fluid Performance curve WGC recording.",
+  "window": [1240, 800],
+  "steps": [
+    { "control": { "theme": "dark", "page": "processes" }, "wait": 900, "inspect": "layout", "label": "dark-processes", "expect": { "page": "processes" }, "capture": "dark-01-processes" },
+    { "control": { "page": "performance" }, "wait": 900, "inspect": "layout", "label": "dark-performance", "expect": { "page": "performance" }, "capture": "dark-02-performance" },
+    { "control": { "page": "services" }, "wait": 800, "inspect": "layout", "label": "dark-services", "expect": { "page": "services" }, "capture": "dark-03-services" },
+    { "control": { "page": "startup" }, "wait": 800, "inspect": "layout", "label": "dark-startup", "expect": { "page": "startup" }, "capture": "dark-04-startup" },
+    { "control": { "page": "network" }, "wait": 800, "inspect": "layout", "label": "dark-network", "expect": { "page": "network" }, "capture": "dark-05-network" },
+    { "control": { "page": "history" }, "wait": 900, "inspect": "layout", "label": "dark-history", "expect": { "page": "history" }, "capture": "dark-06-history" },
+    { "control": { "page": "components" }, "wait": 800, "inspect": "layout", "label": "dark-components", "expect": { "page": "components" }, "capture": "dark-07-components" },
+    { "control": { "page": "settings" }, "wait": 800, "inspect": "layout", "label": "dark-settings", "expect": { "page": "settings" }, "capture": "dark-08-settings" },
+    { "control": { "page": "about" }, "wait": 800, "inspect": "layout", "label": "dark-about", "expect": { "page": "about" }, "capture": "dark-09-about" },
+
+    { "control": { "theme": "light", "page": "processes" }, "wait": 900, "inspect": "layout", "label": "light-processes", "expect": { "page": "processes" }, "capture": "light-01-processes" },
+    { "control": { "page": "performance" }, "wait": 900, "inspect": "layout", "label": "light-performance", "expect": { "page": "performance" }, "capture": "light-02-performance" },
+    { "control": { "page": "services" }, "wait": 800, "inspect": "layout", "label": "light-services", "expect": { "page": "services" }, "capture": "light-03-services" },
+    { "control": { "page": "startup" }, "wait": 800, "inspect": "layout", "label": "light-startup", "expect": { "page": "startup" }, "capture": "light-04-startup" },
+    { "control": { "page": "network" }, "wait": 800, "inspect": "layout", "label": "light-network", "expect": { "page": "network" }, "capture": "light-05-network" },
+    { "control": { "page": "history" }, "wait": 900, "inspect": "layout", "label": "light-history", "expect": { "page": "history" }, "capture": "light-06-history" },
+    { "control": { "page": "components" }, "wait": 800, "inspect": "layout", "label": "light-components", "expect": { "page": "components" }, "capture": "light-07-components" },
+    { "control": { "page": "settings" }, "wait": 800, "inspect": "layout", "label": "light-settings", "expect": { "page": "settings" }, "capture": "light-08-settings" },
+    { "control": { "page": "about" }, "wait": 800, "inspect": "layout", "label": "light-about", "expect": { "page": "about" }, "capture": "light-09-about" },
+
+    { "control": { "theme": "dark", "page": "performance", "motion": "fluid" }, "wait": 600, "settle": false },
+    { "record": { "name": "performance-fluid-60fps", "ms": 2000 }, "wait": 2100, "settle": false }
+  ]
+}

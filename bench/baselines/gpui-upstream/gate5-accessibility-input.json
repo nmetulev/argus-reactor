@@ -1,0 +1,380 @@
+{
+  "gate": "gate5-accessibility-input",
+  "mode": "baseline-gpui",
+  "executable": "target/release/argus.exe",
+  "commit": "f2afdbcb0b262d40128b010530a6764fed8759ea",
+  "timestamp": "2026-12-23T03:28:48.066Z",
+  "passed": true,
+  "uia": {
+    "found": true,
+    "pid": 49632,
+    "windowName": "Argus",
+    "className": "Zed::Window",
+    "frameworkId": "AccessKit",
+    "nativeWindowHandle": 7080594,
+    "isKeyboardFocusable": true,
+    "highContrastSystemActive": false,
+    "boundingRect": {
+      "x": 78,
+      "y": 78,
+      "width": 1256,
+      "height": 808
+    },
+    "totalNodes": 254,
+    "namedNodes": 236,
+    "keyboardFocusableNodes": 58,
+    "maxDepthSeen": 4,
+    "truncated": false,
+    "controlTypeCounts": {
+      "ControlType.Text": 40,
+      "ControlType.Window": 1,
+      "ControlType.TabItem": 13,
+      "ControlType.Edit": 1,
+      "ControlType.Tab": 1,
+      "ControlType.Separator": 1,
+      "ControlType.DataGrid": 1,
+      "ControlType.DataItem": 154,
+      "ControlType.Button": 42
+    },
+    "supportedPatterns": [
+      "InvokePatternIdentifiers.Pattern",
+      "SelectionItemPatternIdentifiers.Pattern",
+      "SelectionPatternIdentifiers.Pattern",
+      "TextPatternIdentifiers.Pattern",
+      "TogglePatternIdentifiers.Pattern",
+      "TransformPatternIdentifiers.Pattern",
+      "ValuePatternIdentifiers.Pattern",
+      "WindowPatternIdentifiers.Pattern"
+    ],
+    "unnamedInteractiveCount": 16,
+    "unnamedInteractiveSamples": [
+      {
+        "controlType": "ControlType.DataItem",
+        "automationId": "",
+        "className": "",
+        "depth": 2
+      },
+      {
+        "controlType": "ControlType.Button",
+        "automationId": "",
+        "className": "",
+        "depth": 4
+      },
+      {
+        "controlType": "ControlType.DataItem",
+        "automationId": "",
+        "className": "",
+        "depth": 3
+      },
+      {
+        "controlType": "ControlType.Button",
+        "automationId": "",
+        "className": "",
+        "depth": 4
+      },
+      {
+        "controlType": "ControlType.DataItem",
+        "automationId": "",
+        "className": "",
+        "depth": 3
+      },
+      {
+        "controlType": "ControlType.Button",
+        "automationId": "",
+        "className": "",
+        "depth": 4
+      },
+      {
+        "controlType": "ControlType.Button",
+        "automationId": "",
+        "className": "",
+        "depth": 4
+      },
+      {
+        "controlType": "ControlType.DataItem",
+        "automationId": "",
+        "className": "",
+        "depth": 3
+      },
+      {
+        "controlType": "ControlType.Button",
+        "automationId": "",
+        "className": "",
+        "depth": 4
+      },
+      {
+        "controlType": "ControlType.Button",
+        "automationId": "",
+        "className": "",
+        "depth": 4
+      },
+      {
+        "controlType": "ControlType.Button",
+        "automationId": "",
+        "className": "",
+        "depth": 4
+      },
+      {
+        "controlType": "ControlType.DataItem",
+        "automationId": "",
+        "className": "",
+        "depth": 3
+      },
+      {
+        "controlType": "ControlType.Button",
+        "automationId": "",
+        "className": "",
+        "depth": 4
+      },
+      {
+        "controlType": "ControlType.DataItem",
+        "automationId": "",
+        "className": "",
+        "depth": 3
+      },
+      {
+        "controlType": "ControlType.Button",
+        "automationId": "",
+        "className": "",
+        "depth": 4
+      },
+      {
+        "controlType": "ControlType.DataItem",
+        "automationId": "",
+        "className": "",
+        "depth": 3
+      }
+    ],
+    "sampleInteractiveControls": [
+      {
+        "controlType": "ControlType.Edit",
+        "name": "Search name, PID, path or service",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.TabItem",
+        "name": "Processes",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.TabItem",
+        "name": "Performance",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.TabItem",
+        "name": "Services",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.TabItem",
+        "name": "Startup",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.TabItem",
+        "name": "Connections",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.TabItem",
+        "name": "History",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.TabItem",
+        "name": "Components",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.TabItem",
+        "name": "Settings",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.TabItem",
+        "name": "About",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.TabItem",
+        "name": "Apps",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.TabItem",
+        "name": "Tree",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.TabItem",
+        "name": "List",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.TabItem",
+        "name": "Distribution",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "Show only featured processes",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "Hide system processes",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "Details pane",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "Find window's process",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "More actions",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "View CPU in Performance",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "View Memory in Performance",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "View Disk in Performance",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "View Network in Performance",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "View GPU in Performance",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.DataItem",
+        "name": "Name",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "Name",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.DataItem",
+        "name": "PID",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "PID",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.DataItem",
+        "name": "CPU",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "CPU",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.DataItem",
+        "name": "Memory",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "Memory",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.DataItem",
+        "name": "Disk read",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "Disk read",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.DataItem",
+        "name": "Disk write",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "Disk write",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.DataItem",
+        "name": "I/O",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "I/O",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.DataItem",
+        "name": "GPU",
+        "automationId": ""
+      },
+      {
+        "controlType": "ControlType.Button",
+        "name": "GPU",
+        "automationId": ""
+      }
+    ]
+  },
+  "keyboard": {
+    "afterCtrlTab": "performance",
+    "afterCtrlShiftTab": "processes"
+  },
+  "sourceChecks": {
+    "highContrastHits": 0,
+    "imeHits": 1753
+  },
+  "checks": [
+    {
+      "check": "ime-support",
+      "status": "pass",
+      "detail": "1753 IME/InputHandler reference(s) found"
+    },
+    {
+      "check": "live-uia-window-found",
+      "status": "pass",
+      "detail": "UIA found \"Argus\" (class=Zed::Window, nodes=254, named=236, focusable=58)"
+    },
+    {
+      "check": "keyboard-only-navigation",
+      "status": "pass",
+      "detail": "Ctrl+Tab (processes -> performance) and Ctrl+Shift+Tab (performance -> processes) verified"
+    }
+  ],
+  "warnings": [
+    "No explicit High Contrast references found in src-gpui"
+  ],
+  "failures": []
+}

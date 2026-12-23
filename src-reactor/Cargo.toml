@@ -1,0 +1,31 @@
+[package]
+name = "argus-reactor"
+description = "Argus native WinUI 3 desktop task manager built on windows-reactor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+publish = false
+
+[dependencies]
+argus-core = { path = "../crates/argus-core" }
+argus-service = { path = "../crates/argus-service" }
+argus-app = { path = "../crates/argus-app" }
+argus-view-logic = { path = "../crates/argus-view-logic" }
+argus-update-signature = { path = "../crates/argus-update-signature" }
+anyhow = "1"
+log = { version = "0.4", features = ["std"] }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+time = "0.3"
+windows.workspace = true
+
+windows-reactor = { git = "https://github.com/microsoft/windows-rs", rev = "1db473b25b925546ebda3d7e530f4db5fe6dc2ee" }
+windows-canvas = { git = "https://github.com/microsoft/windows-rs", rev = "1db473b25b925546ebda3d7e530f4db5fe6dc2ee", features = ["reactor"] }
+windows-text = { git = "https://github.com/microsoft/windows-rs", rev = "1db473b25b925546ebda3d7e530f4db5fe6dc2ee" }
+
+[build-dependencies]
+windows-reactor-setup = { git = "https://github.com/microsoft/windows-rs", rev = "1db473b25b925546ebda3d7e530f4db5fe6dc2ee" }

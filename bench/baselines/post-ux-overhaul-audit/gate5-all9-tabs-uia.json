@@ -1,0 +1,172 @@
+{
+    "navItems":  [
+                     {
+                         "name":  "Processes",
+                         "foundWithSelectionItemPattern":  true,
+                         "controlType":  "ControlType.ListItem",
+                         "className":  "Microsoft.UI.Xaml.Controls.SelectorBarItem"
+                     },
+                     {
+                         "name":  "Performance",
+                         "foundWithSelectionItemPattern":  true,
+                         "controlType":  "ControlType.ListItem",
+                         "className":  "Microsoft.UI.Xaml.Controls.SelectorBarItem"
+                     },
+                     {
+                         "name":  "Services",
+                         "foundWithSelectionItemPattern":  true,
+                         "controlType":  "ControlType.ListItem",
+                         "className":  "Microsoft.UI.Xaml.Controls.SelectorBarItem"
+                     },
+                     {
+                         "name":  "Startup",
+                         "foundWithSelectionItemPattern":  true,
+                         "controlType":  "ControlType.ListItem",
+                         "className":  "Microsoft.UI.Xaml.Controls.SelectorBarItem"
+                     },
+                     {
+                         "name":  "Connections",
+                         "foundWithSelectionItemPattern":  true,
+                         "controlType":  "ControlType.ListItem",
+                         "className":  "Microsoft.UI.Xaml.Controls.SelectorBarItem"
+                     },
+                     {
+                         "name":  "History",
+                         "foundWithSelectionItemPattern":  true,
+                         "controlType":  "ControlType.ListItem",
+                         "className":  "Microsoft.UI.Xaml.Controls.SelectorBarItem"
+                     },
+                     {
+                         "name":  "Components",
+                         "foundWithSelectionItemPattern":  true,
+                         "controlType":  "ControlType.ListItem",
+                         "className":  "Microsoft.UI.Xaml.Controls.SelectorBarItem"
+                     },
+                     {
+                         "name":  "Settings",
+                         "foundWithSelectionItemPattern":  true,
+                         "controlType":  "ControlType.ListItem",
+                         "className":  "Microsoft.UI.Xaml.Controls.SelectorBarItem"
+                     },
+                     {
+                         "name":  "About",
+                         "foundWithSelectionItemPattern":  true,
+                         "controlType":  "ControlType.ListItem",
+                         "className":  "Microsoft.UI.Xaml.Controls.SelectorBarItem"
+                     }
+                 ],
+    "tabs":  [
+                 {
+                     "tab":  "Processes",
+                     "totalNodes":  502,
+                     "rawKeyCount":  0,
+                     "rawKeys":  [
+
+                                 ],
+                     "unnamedInteractiveCount":  0,
+                     "unnamed":  [
+
+                                 ]
+                 },
+                 {
+                     "tab":  "Performance",
+                     "totalNodes":  106,
+                     "rawKeyCount":  0,
+                     "rawKeys":  [
+
+                                 ],
+                     "unnamedInteractiveCount":  0,
+                     "unnamed":  [
+
+                                 ]
+                 },
+                 {
+                     "tab":  "Services",
+                     "totalNodes":  338,
+                     "rawKeyCount":  0,
+                     "rawKeys":  [
+
+                                 ],
+                     "unnamedInteractiveCount":  0,
+                     "unnamed":  [
+
+                                 ]
+                 },
+                 {
+                     "tab":  "Startup",
+                     "totalNodes":  150,
+                     "rawKeyCount":  0,
+                     "rawKeys":  [
+
+                                 ],
+                     "unnamedInteractiveCount":  0,
+                     "unnamed":  [
+
+                                 ]
+                 },
+                 {
+                     "tab":  "Connections",
+                     "totalNodes":  472,
+                     "rawKeyCount":  0,
+                     "rawKeys":  [
+
+                                 ],
+                     "unnamedInteractiveCount":  0,
+                     "unnamed":  [
+
+                                 ]
+                 },
+                 {
+                     "tab":  "History",
+                     "totalNodes":  232,
+                     "rawKeyCount":  0,
+                     "rawKeys":  [
+
+                                 ],
+                     "unnamedInteractiveCount":  0,
+                     "unnamed":  [
+
+                                 ]
+                 },
+                 {
+                     "tab":  "Components",
+                     "totalNodes":  107,
+                     "rawKeyCount":  0,
+                     "rawKeys":  [
+
+                                 ],
+                     "unnamedInteractiveCount":  0,
+                     "unnamed":  [
+
+                                 ]
+                 },
+                 {
+                     "tab":  "Settings",
+                     "totalNodes":  137,
+                     "rawKeyCount":  0,
+                     "rawKeys":  [
+
+                                 ],
+                     "unnamedInteractiveCount":  0,
+                     "unnamed":  [
+
+                                 ]
+                 },
+                 {
+                     "tab":  "About",
+                     "totalNodes":  110,
+                     "rawKeyCount":  0,
+                     "rawKeys":  [
+
+                                 ],
+                     "unnamedInteractiveCount":  0,
+                     "unnamed":  [
+
+                                 ]
+                 }
+             ],
+    "keyboard":  {
+                     "afterCtrlFFocusedType":  "ControlType.ListItem",
+                     "afterCtrlFFocusedName":  "About"
+                 }
+}

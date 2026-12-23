@@ -1,0 +1,343 @@
+{
+  "gate": "gate2-zero-stub-feature",
+  "mode": "parity",
+  "commit": "460970fa8dbaa2292c08505a7fe8665ae65b9a8d",
+  "targetDir": "src-reactor",
+  "manifestSummary": {
+    "source": "parity-manifest.json",
+    "schemaVersion": "1.0.0",
+    "total": 89,
+    "scopedTotal": 89,
+    "milestoneCap": null,
+    "byStatus": {
+      "implemented": 11,
+      "pending": 75,
+      "partial": 3
+    },
+    "incomplete": 78,
+    "missingSymbols": 0
+  },
+  "timestamp": "2026-12-23T03:32:11.416Z",
+  "passed": false,
+  "checks": [
+    {
+      "check": "all-9-pages-handled",
+      "status": "pass",
+      "detail": "All 9 Page::ALL variants handled in src-reactor/src (Processes, Performance, Services, Startup, Network, History, Components, Settings, About)"
+    },
+    {
+      "check": "zero-stubs-and-noops",
+      "status": "pass",
+      "detail": "Scanned 5 Rust files in src-reactor/src: 0 todo!/unimplemented!/stub/no-op handlers"
+    }
+  ],
+  "warnings": [],
+  "failures": [
+    {
+      "check": "parity-manifest-completeness",
+      "message": "78/89 in-scope features in parity-manifest.json are not implemented/verified",
+      "items": [
+        {
+          "id": "chrome.nav.layout_switch",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "navigation"
+        },
+        {
+          "id": "chrome.more_menu",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "menu"
+        },
+        {
+          "id": "theme.appearance_scale_fonts",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "theme"
+        },
+        {
+          "id": "i18n.regional_formats",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "i18n"
+        },
+        {
+          "id": "icon.catalog_and_motion",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "icon"
+        },
+        {
+          "id": "page.processes.table",
+          "milestone": "M2",
+          "status": "partial",
+          "category": "table"
+        },
+        {
+          "id": "page.processes.view_modes",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "page.processes.treemap",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "chart"
+        },
+        {
+          "id": "page.processes.columns_78",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "table"
+        },
+        {
+          "id": "page.processes.vitals",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "chart"
+        },
+        {
+          "id": "page.processes.details_pane",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "page.processes.export_copy",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "table"
+        },
+        {
+          "id": "page.performance.rail",
+          "milestone": "M3",
+          "status": "partial",
+          "category": "page"
+        },
+        {
+          "id": "page.performance.cpu",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "chart"
+        },
+        {
+          "id": "page.performance.memory",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "chart"
+        },
+        {
+          "id": "page.performance.disk",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "chart"
+        },
+        {
+          "id": "page.performance.network",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "chart"
+        },
+        {
+          "id": "page.performance.gpu",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "chart"
+        },
+        {
+          "id": "page.performance.battery_npu",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "chart"
+        },
+        {
+          "id": "chart.hardware_canvas",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "chart"
+        },
+        {
+          "id": "page.services",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "page.startup",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "page.network",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "page.history.system",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "page.history.watch",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "page.components",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "page.settings.all_sections",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "page.about",
+          "milestone": "M4",
+          "status": "partial",
+          "category": "page"
+        },
+        {
+          "id": "dialog.confirm",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.end",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.end_tree",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.priority",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.suspend",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.restart_explorer",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.debug",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.sign_out",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.close_connection",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.delete_service",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.delete_startup",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.task",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.task_danger",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.file_lock",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.inspector",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.columns",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.visibility",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.featured",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.note",
+          "milestone": "M2",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.update",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.license",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.notices",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "dialog"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "gate": "gate2-zero-stub-feature",
+  "mode": "parity",
+  "commit": "6e3426f2bfbf208e88ad85ef6fd95eec5190ae0f",
+  "targetDir": "src-reactor",
+  "manifestSummary": {
+    "source": "parity-manifest.json",
+    "schemaVersion": "1.0.0",
+    "total": 89,
+    "scopedTotal": 89,
+    "milestoneCap": null,
+    "byStatus": {
+      "implemented": 77,
+      "pending": 12
+    },
+    "incomplete": 12,
+    "missingSymbols": 0
+  },
+  "timestamp": "2026-12-23T05:15:48.869Z",
+  "passed": false,
+  "checks": [
+    {
+      "check": "all-9-pages-handled",
+      "status": "pass",
+      "detail": "All 9 Page::ALL variants handled in src-reactor/src (Processes, Performance, Services, Startup, Network, History, Components, Settings, About)"
+    },
+    {
+      "check": "zero-stubs-and-noops",
+      "status": "pass",
+      "detail": "Scanned 20 Rust files in src-reactor/src: 0 todo!/unimplemented!/stub/no-op handlers"
+    }
+  ],
+  "warnings": [],
+  "failures": [
+    {
+      "check": "parity-manifest-completeness",
+      "message": "12/89 in-scope features in parity-manifest.json are not implemented/verified",
+      "items": [
+        {
+          "id": "page.components",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "dialog.hide_tray",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.close_quit",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "shortcut.global_hotkey",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "shortcut"
+        },
+        {
+          "id": "tray.icon_and_menu",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "tray"
+        },
+        {
+          "id": "tray.quick_panel",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "tray"
+        },
+        {
+          "id": "monitor.floating_desk",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "floating_monitor"
+        },
+        {
+          "id": "monitor.taskbar",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "taskbar_monitor"
+        },
+        {
+          "id": "host.single_instance_and_state",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "host_lifecycle"
+        },
+        {
+          "id": "host.autostart_and_taskmgr",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "host_lifecycle"
+        },
+        {
+          "id": "host.updater_pq",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "host_lifecycle"
+        },
+        {
+          "id": "host.portable_and_memory",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "host_lifecycle"
+        }
+      ]
+    }
+  ]
+}

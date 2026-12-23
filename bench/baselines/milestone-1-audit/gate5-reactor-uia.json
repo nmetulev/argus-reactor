@@ -1,0 +1,140 @@
+{
+    "found":  true,
+    "pid":  6184,
+    "windowName":  "Argus",
+    "className":  "WinUIDesktopWin32WindowClass",
+    "frameworkId":  "Win32",
+    "nativeWindowHandle":  524356,
+    "isKeyboardFocusable":  false,
+    "highContrastSystemActive":  false,
+    "boundingRect":  {
+                         "x":  52,
+                         "y":  52,
+                         "width":  1296,
+                         "height":  808
+                     },
+    "totalNodes":  531,
+    "namedNodes":  526,
+    "keyboardFocusableNodes":  14,
+    "maxDepthSeen":  5,
+    "truncated":  false,
+    "controlTypeCounts":  {
+                              "ControlType.Button":  15,
+                              "ControlType.Window":  1,
+                              "ControlType.Text":  504,
+                              "ControlType.Edit":  2,
+                              "ControlType.Pane":  6,
+                              "ControlType.TitleBar":  1,
+                              "ControlType.ComboBox":  1,
+                              "ControlType.ScrollBar":  1
+                          },
+    "supportedPatterns":  [
+                              "ExpandCollapsePatternIdentifiers.Pattern",
+                              "InvokePatternIdentifiers.Pattern",
+                              "ItemContainerPatternIdentifiers.Pattern",
+                              "RangeValuePatternIdentifiers.Pattern",
+                              "ScrollItemPatternIdentifiers.Pattern",
+                              "ScrollPatternIdentifiers.Pattern",
+                              "SelectionPatternIdentifiers.Pattern",
+                              "TextPatternIdentifiers.Pattern",
+                              "TransformPatternIdentifiers.Pattern",
+                              "ValuePatternIdentifiers.Pattern",
+                              "WindowPatternIdentifiers.Pattern"
+                          ],
+    "unnamedInteractiveCount":  0,
+    "unnamedInteractiveSamples":  [
+
+                                  ],
+    "sampleInteractiveControls":  [
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Minimize",
+                                          "automationId":  "Minimize"
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Maximize",
+                                          "automationId":  "Maximize"
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Close",
+                                          "automationId":  "Close"
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Edit",
+                                          "name":  "shell.search.placeholder",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Edit",
+                                          "name":  "shell.search.placeholder",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Always on Top",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Toggle Dark or Light Theme",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Processes",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Performance",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Services",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Startup",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Connections",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "History",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Components",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Settings",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "About",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.ComboBox",
+                                          "name":  "Refresh rate",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Pause refresh",
+                                          "automationId":  ""
+                                      }
+                                  ]
+}

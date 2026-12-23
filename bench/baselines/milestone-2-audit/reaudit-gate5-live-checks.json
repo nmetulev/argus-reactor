@@ -1,0 +1,63 @@
+{
+    "rawKeyCount":  0,
+    "rawKeys":  [
+
+                ],
+    "tabItemCount":  9,
+    "tabItems":  [
+                     {
+                         "name":  "Processes",
+                         "hasSelectionItemPattern":  true,
+                         "isSelected":  true
+                     },
+                     {
+                         "name":  "Performance",
+                         "hasSelectionItemPattern":  true,
+                         "isSelected":  false
+                     },
+                     {
+                         "name":  "Services",
+                         "hasSelectionItemPattern":  true,
+                         "isSelected":  false
+                     },
+                     {
+                         "name":  "Startup",
+                         "hasSelectionItemPattern":  true,
+                         "isSelected":  false
+                     },
+                     {
+                         "name":  "Connections",
+                         "hasSelectionItemPattern":  true,
+                         "isSelected":  false
+                     },
+                     {
+                         "name":  "History",
+                         "hasSelectionItemPattern":  true,
+                         "isSelected":  false
+                     },
+                     {
+                         "name":  "Components",
+                         "hasSelectionItemPattern":  true,
+                         "isSelected":  false
+                     },
+                     {
+                         "name":  "Settings",
+                         "hasSelectionItemPattern":  true,
+                         "isSelected":  false
+                     },
+                     {
+                         "name":  "About",
+                         "hasSelectionItemPattern":  true,
+                         "isSelected":  false
+                     }
+                 ],
+    "keyboard":  {
+                     "initialTab":  "Processes",
+                     "afterCtrlTab":  "Performance",
+                     "afterCtrlShiftTab":  "Processes",
+                     "afterCtrl2":  "Performance",
+                     "afterCtrl1":  "Processes",
+                     "afterCtrlFFocusedType":  "ControlType.Edit",
+                     "afterCtrlFFocusedName":  "Search name, PID, path or service"
+                 }
+}

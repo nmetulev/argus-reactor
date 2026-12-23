@@ -1,0 +1,256 @@
+{
+    "found":  true,
+    "pid":  8540,
+    "windowName":  "Argus",
+    "className":  "WinUIDesktopWin32WindowClass",
+    "frameworkId":  "Win32",
+    "nativeWindowHandle":  197084,
+    "isKeyboardFocusable":  false,
+    "highContrastSystemActive":  false,
+    "boundingRect":  {
+                         "x":  208,
+                         "y":  208,
+                         "width":  1296,
+                         "height":  808
+                     },
+    "totalNodes":  426,
+    "namedNodes":  414,
+    "keyboardFocusableNodes":  69,
+    "maxDepthSeen":  6,
+    "truncated":  false,
+    "controlTypeCounts":  {
+                              "ControlType.Group":  1,
+                              "ControlType.List":  1,
+                              "ControlType.TitleBar":  1,
+                              "ControlType.Edit":  2,
+                              "ControlType.Pane":  6,
+                              "ControlType.ScrollBar":  1,
+                              "ControlType.Window":  1,
+                              "ControlType.TabItem":  9,
+                              "ControlType.Tab":  1,
+                              "ControlType.Button":  61,
+                              "ControlType.ComboBox":  1,
+                              "ControlType.Text":  341
+                          },
+    "supportedPatterns":  [
+                              "ExpandCollapsePatternIdentifiers.Pattern",
+                              "InvokePatternIdentifiers.Pattern",
+                              "ItemContainerPatternIdentifiers.Pattern",
+                              "RangeValuePatternIdentifiers.Pattern",
+                              "ScrollItemPatternIdentifiers.Pattern",
+                              "ScrollPatternIdentifiers.Pattern",
+                              "SelectionItemPatternIdentifiers.Pattern",
+                              "SelectionPatternIdentifiers.Pattern",
+                              "TextPatternIdentifiers.Pattern",
+                              "TransformPatternIdentifiers.Pattern",
+                              "ValuePatternIdentifiers.Pattern",
+                              "VirtualizedItemPatternIdentifiers.Pattern",
+                              "WindowPatternIdentifiers.Pattern"
+                          ],
+    "unnamedInteractiveCount":  0,
+    "unnamedInteractiveSamples":  [
+
+                                  ],
+    "sampleInteractiveControls":  [
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Minimize",
+                                          "automationId":  "Minimize"
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Maximize",
+                                          "automationId":  "Maximize"
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Close",
+                                          "automationId":  "Close"
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Edit",
+                                          "name":  "Search name, PID, path or service",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Edit",
+                                          "name":  "Search name, PID, path or service",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Navigation position",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Always on top",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Theme",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "More actions",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "Processes",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "Performance",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "Services",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "Startup",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "Connections",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "History",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "Components",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "Settings",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.TabItem",
+                                          "name":  "About",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Apps",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Tree",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "List",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Distribution",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Expand",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Collapse",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Featured processes",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Hide system processes",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Select columns",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Export current page as CSV…",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Details pane",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Name",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "PID",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "CPU",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Memory",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Disk read",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Disk write",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "I/O",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Threads",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Handles",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "Windows PowerShell (PID 8196)",
+                                          "automationId":  ""
+                                      },
+                                      {
+                                          "controlType":  "ControlType.Button",
+                                          "name":  "System (PID 4)",
+                                          "automationId":  ""
+                                      }
+                                  ]
+}

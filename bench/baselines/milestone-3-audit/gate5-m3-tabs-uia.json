@@ -1,0 +1,50 @@
+[
+    {
+        "tab":  "Performance",
+        "totalNodes":  105,
+        "rawKeyCount":  0,
+        "rawKeys":  [
+
+                    ],
+        "unnamedInteractiveCount":  0,
+        "unnamed":  [
+
+                    ]
+    },
+    {
+        "tab":  "Services",
+        "totalNodes":  300,
+        "rawKeyCount":  0,
+        "rawKeys":  [
+
+                    ],
+        "unnamedInteractiveCount":  0,
+        "unnamed":  [
+
+                    ]
+    },
+    {
+        "tab":  "Startup",
+        "totalNodes":  114,
+        "rawKeyCount":  0,
+        "rawKeys":  [
+
+                    ],
+        "unnamedInteractiveCount":  0,
+        "unnamed":  [
+
+                    ]
+    },
+    {
+        "tab":  "Connections",
+        "totalNodes":  399,
+        "rawKeyCount":  1,
+        "rawKeys":  [
+                        "services.exe (936)"
+                    ],
+        "unnamedInteractiveCount":  0,
+        "unnamed":  [
+
+                    ]
+    }
+]

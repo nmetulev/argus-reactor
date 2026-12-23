@@ -1,0 +1,41 @@
+{
+  "gate": "gate3-visual-smoothness",
+  "label": "gpui-baseline-visual",
+  "executable": "target/release/argus.exe",
+  "language": "en-US",
+  "live": false,
+  "commit": "f2afdbcb0b262d40128b010530a6764fed8759ea",
+  "timestamp": "2026-12-23T03:28:03.995Z",
+  "passed": true,
+  "uiShotsExit": 0,
+  "outputDir": "target/native-validation/gpui-baseline-visual",
+  "savedScreenshotsCount": 18,
+  "fluidity": {
+    "frames": 1,
+    "durationSeconds": 2,
+    "approxFps": 0.5,
+    "contrast": [
+      141
+    ]
+  },
+  "comparisons": [],
+  "checks": [
+    {
+      "check": "ui-shots-execution",
+      "status": "pass",
+      "detail": "All 18 tab captures (9 Dark + 9 Light) + 2s WGC fluidity recording completed without stealing focus"
+    },
+    {
+      "check": "all-18-tab-screenshots",
+      "status": "pass",
+      "detail": "All 18 tab PNGs present (9 Dark + 9 Light)"
+    },
+    {
+      "check": "wgc-curve-fluidity",
+      "status": "pass",
+      "detail": "WGC recording captured 1 frame(s) over 2.0s (~0.5 fps, live=false)"
+    }
+  ],
+  "warnings": [],
+  "failures": []
+}

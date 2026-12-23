@@ -1,0 +1,41 @@
+{
+  "gate": "gate2-zero-stub-feature",
+  "mode": "parity",
+  "commit": "460970fa8dbaa2292c08505a7fe8665ae65b9a8d",
+  "targetDir": "src-reactor",
+  "manifestSummary": {
+    "source": "parity-manifest.json",
+    "schemaVersion": "1.0.0",
+    "total": 89,
+    "scopedTotal": 11,
+    "milestoneCap": "M1",
+    "byStatus": {
+      "implemented": 11,
+      "pending": 75,
+      "partial": 3
+    },
+    "incomplete": 0,
+    "missingSymbols": 0
+  },
+  "timestamp": "2026-12-23T03:32:11.257Z",
+  "passed": true,
+  "checks": [
+    {
+      "check": "parity-manifest",
+      "status": "pass",
+      "detail": "11/89 items audited in parity-manifest.json (<=M1) (0 incomplete)"
+    },
+    {
+      "check": "all-9-pages-handled",
+      "status": "pass",
+      "detail": "All 9 Page::ALL variants handled in src-reactor/src (Processes, Performance, Services, Startup, Network, History, Components, Settings, About)"
+    },
+    {
+      "check": "zero-stubs-and-noops",
+      "status": "pass",
+      "detail": "Scanned 5 Rust files in src-reactor/src: 0 todo!/unimplemented!/stub/no-op handlers"
+    }
+  ],
+  "warnings": [],
+  "failures": []
+}

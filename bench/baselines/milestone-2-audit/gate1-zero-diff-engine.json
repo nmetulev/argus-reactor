@@ -1,0 +1,38 @@
+{
+  "gate": "gate1-zero-diff-engine",
+  "mode": "parity",
+  "commit": "fa5cdea8422a9e69cdfd77bcec2f4a4e76745903",
+  "baseRef": "main",
+  "baseSha": "f2afdbcb0b262d40128b010530a6764fed8759ea",
+  "timestamp": "2026-12-23T04:27:32.695Z",
+  "passed": true,
+  "checks": [
+    {
+      "check": "zero-diff-protected-paths",
+      "status": "pass",
+      "detail": "0 unauthorized changes under crates/, locales/ relative to main"
+    },
+    {
+      "check": "engine-crate-dependencies",
+      "status": "pass",
+      "detail": "src-reactor\\Cargo.toml depends on argus-core, argus-app, argus-view-logic"
+    },
+    {
+      "check": "no-alternative-collection-crates",
+      "status": "pass",
+      "detail": "No forbidden alternative telemetry crates in Cargo.toml"
+    },
+    {
+      "check": "no-engine-mocks-or-bypass",
+      "status": "pass",
+      "detail": "Scanned 14 Rust source files: 0 engine mock/bypass patterns"
+    },
+    {
+      "check": "active-engine-usage",
+      "status": "pass",
+      "detail": "81 engine crate references and 216 i18n lookup calls across 14 files"
+    }
+  ],
+  "warnings": [],
+  "failures": []
+}

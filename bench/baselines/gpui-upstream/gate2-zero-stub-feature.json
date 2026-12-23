@@ -1,0 +1,25 @@
+{
+  "gate": "gate2-zero-stub-feature",
+  "mode": "baseline-gpui",
+  "commit": "f2afdbcb0b262d40128b010530a6764fed8759ea",
+  "targetDir": "src-gpui",
+  "manifestSummary": null,
+  "timestamp": "2026-12-23T03:27:36.351Z",
+  "passed": true,
+  "checks": [
+    {
+      "check": "all-9-pages-handled",
+      "status": "pass",
+      "detail": "All 9 Page::ALL variants handled in src-gpui/src (Processes, Performance, Services, Startup, Network, History, Components, Settings, About)"
+    },
+    {
+      "check": "zero-stubs-and-noops",
+      "status": "pass",
+      "detail": "Scanned 286 Rust files in src-gpui/src: 0 todo!/unimplemented!/stub/no-op handlers"
+    }
+  ],
+  "warnings": [
+    "Neither parity-manifest.json nor PARITY-CHECKLIST.md exists yet (Workstream 1 authoring in parallel); running source-level zero-stub & page coverage audit on src-gpui."
+  ],
+  "failures": []
+}

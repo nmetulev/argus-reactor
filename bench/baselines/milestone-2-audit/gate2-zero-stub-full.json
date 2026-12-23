@@ -1,0 +1,319 @@
+{
+  "gate": "gate2-zero-stub-feature",
+  "mode": "parity",
+  "commit": "fa5cdea8422a9e69cdfd77bcec2f4a4e76745903",
+  "targetDir": "src-reactor",
+  "manifestSummary": {
+    "source": "parity-manifest.json",
+    "schemaVersion": "1.0.0",
+    "total": 89,
+    "scopedTotal": 89,
+    "milestoneCap": null,
+    "byStatus": {
+      "implemented": 43,
+      "pending": 44,
+      "partial": 2
+    },
+    "incomplete": 46,
+    "missingSymbols": 0
+  },
+  "timestamp": "2026-12-23T04:27:33.074Z",
+  "passed": false,
+  "checks": [
+    {
+      "check": "all-9-pages-handled",
+      "status": "pass",
+      "detail": "All 9 Page::ALL variants handled in src-reactor/src (Processes, Performance, Services, Startup, Network, History, Components, Settings, About)"
+    },
+    {
+      "check": "zero-stubs-and-noops",
+      "status": "pass",
+      "detail": "Scanned 14 Rust files in src-reactor/src: 0 todo!/unimplemented!/stub/no-op handlers"
+    }
+  ],
+  "warnings": [],
+  "failures": [
+    {
+      "check": "parity-manifest-completeness",
+      "message": "46/89 in-scope features in parity-manifest.json are not implemented/verified",
+      "items": [
+        {
+          "id": "theme.appearance_scale_fonts",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "theme"
+        },
+        {
+          "id": "page.performance.rail",
+          "milestone": "M3",
+          "status": "partial",
+          "category": "page"
+        },
+        {
+          "id": "page.performance.cpu",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "chart"
+        },
+        {
+          "id": "page.performance.memory",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "chart"
+        },
+        {
+          "id": "page.performance.disk",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "chart"
+        },
+        {
+          "id": "page.performance.network",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "chart"
+        },
+        {
+          "id": "page.performance.gpu",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "chart"
+        },
+        {
+          "id": "page.performance.battery_npu",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "chart"
+        },
+        {
+          "id": "chart.hardware_canvas",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "chart"
+        },
+        {
+          "id": "page.services",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "page.startup",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "page.network",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "page.history.system",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "page.history.watch",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "page.components",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "page.settings.all_sections",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "page"
+        },
+        {
+          "id": "page.about",
+          "milestone": "M4",
+          "status": "partial",
+          "category": "page"
+        },
+        {
+          "id": "dialog.close_connection",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.delete_service",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.delete_startup",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.file_lock",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.update",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.license",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.notices",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.shortcuts",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.history_range",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.onboarding",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.whats_new",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.fonts",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.hide_tray",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.portable_cleanup",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.hardware_support",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "dialog.close_quit",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "dialog"
+        },
+        {
+          "id": "menu.service_startup_conn",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "menu"
+        },
+        {
+          "id": "menu.performance_and_history",
+          "milestone": "M3",
+          "status": "pending",
+          "category": "menu"
+        },
+        {
+          "id": "shortcut.history",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "shortcut"
+        },
+        {
+          "id": "shortcut.global_hotkey",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "shortcut"
+        },
+        {
+          "id": "tray.icon_and_menu",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "tray"
+        },
+        {
+          "id": "tray.quick_panel",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "tray"
+        },
+        {
+          "id": "monitor.floating_desk",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "floating_monitor"
+        },
+        {
+          "id": "monitor.taskbar",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "taskbar_monitor"
+        },
+        {
+          "id": "host.window_picker",
+          "milestone": "M4",
+          "status": "pending",
+          "category": "host_lifecycle"
+        },
+        {
+          "id": "host.single_instance_and_state",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "host_lifecycle"
+        },
+        {
+          "id": "host.autostart_and_taskmgr",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "host_lifecycle"
+        },
+        {
+          "id": "host.updater_pq",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "host_lifecycle"
+        },
+        {
+          "id": "host.portable_and_memory",
+          "milestone": "M5",
+          "status": "pending",
+          "category": "host_lifecycle"
+        }
+      ]
+    }
+  ]
+}
